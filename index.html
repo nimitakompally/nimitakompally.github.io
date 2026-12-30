@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nimita Kompally</title>
+<meta name="claude:search" content="Software engineering portfolio website for Nimita Kompally, a computer science student at the University of Maryland. Dark, clean single-page site with a sticky menu, an introduction, experience timeline, projects with live demos and code links, skills, resume and contact.">
+<meta name="description" content="Nimita Kompally, CS student at the University of Maryland.">
+<style>
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#111216;--card:#1a1c22;--line:#30333c;--ink:#f1f1f3;--dim:#b0b3bd;--rose:#ff8b9e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}a{color:inherit}img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:4px}
+.w{max-width:1120px;margin:auto;padding-inline:max(24px,4vw)}
+section{padding-block:clamp(64px,9vw,112px)}
+h2{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin-bottom:40px}
+h3{font-size:20px;font-weight:650;line-height:1.35}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid #5a5e6b;background:none;text-decoration:none;font-weight:600;font-size:16px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--rose);background:#ff8b9e14}.btn.on{background:var(--rose);border-color:var(--rose);color:#23070d}.btn.on:hover{background:#ffa3b2}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tags li{background:#ff8b9e1c;color:#ffb3c0;border-radius:99px;padding:3px 13px;font-size:14px;font-weight:550}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><path d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8 18.9H5V9.6h3v9.3ZM6.5 8.3a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 18.9h-3v-4.5c0-1.1 0-2.5-1.5-2.5s-1.75 1.2-1.75 2.4v4.6h-3V9.6h2.9v1.3h.04a3.2 3.2 0 0 1 2.85-1.55c3.05 0 3.46 2 3.46 4.6v4.95Z"/></symbol></svg>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#111216f2;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:6px 28px;min-height:68px}
+header b{margin-right:auto;font-size:18px}header b a{text-decoration:none}
+header nav{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+header nav a{flex:none;text-decoration:none;color:var(--dim);font-size:16px;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+header nav a:hover,header nav a[aria-current]{color:var(--ink)}header nav a[aria-current]{border-color:var(--rose)}
+header .btn{min-height:40px;padding:0 16px}
+@media(max-width:760px){header .w{flex-wrap:wrap;padding-top:10px}header nav{order:3;width:100%;gap:22px}html{scroll-padding-top:120px}}
+</style>
+<header><div class="w"><b><a href="#top">Nimita Kompally</a></b><nav aria-label="Main"><a href="#about">About me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn" href="resume/index.html" data-open="resume">Resume</a></div></header>
+
+<style>
+#top{padding-block:clamp(40px,5vw,68px)}
+#top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,5vw,72px);align-items:center}
+h1{font-size:clamp(44px,6vw,72px);font-weight:750;line-height:1.02;letter-spacing:-.03em}
+.role{font-size:clamp(21px,2.6vw,28px);line-height:1.3;color:var(--rose);font-weight:600;margin:18px 0 32px}
+.lead{font-size:19px;color:var(--dim);max-width:34em;margin-bottom:32px}
+#about h2{font-size:32px;font-weight:700;margin:0 0 16px}#about p{font-size:18.5px;line-height:1.62;color:#d3d5dc}#about p+p{margin-top:14px}#about b{color:var(--rose);font-weight:650}
+@media(max-width:940px){#top .w{grid-template-columns:minmax(0,1fr)}#about{margin-top:8px}#about p{font-size:17px}}
+</style>
+<main>
+<section id="top"><div class="w"><div><h1>Nimita Kompally</h1><p class="role">CS Student at the University of Maryland</p>
+<div class="btns"><a class="btn on" href="#projects">View my projects</a><a class="btn" href="https://github.com/nimitakompally"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>GitHub</a><a class="btn" href="https://www.linkedin.com/in/nimita-kompally"><svg class="i" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a></div></div>
+<div id="about"><h2>About me</h2>
+<p>Hi, I’m Nimita!</p>
+<p>I’m a <b>computer science student</b>, and I like building technology that people around me would actually use. I made a movie app because picking something to watch with friends takes forever. I recently worked on a mobile app for Children’s National that helps coaches spot injury risk in young athletes.</p>
+<p>I like hard problems, especially when solving them helps someone, and I’m <b>actively looking for internship opportunities</b>.</p></div></div></section>
+
+<style>
+.job{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 40px;padding:32px 0;border-top:1px solid var(--line)}
+.job>p{color:var(--dim);font-size:16px;padding-top:2px}.job .at{color:var(--rose)}
+.job ul.d{display:grid;gap:10px;margin-top:14px;list-style:disc;padding-left:20px;color:#d3d5dc}.job ul.d::marker,.d li::marker{color:var(--rose)}.d strong{color:#fff;font-weight:650}
+@media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="w"><h2>Experience</h2>
+<article class="job"><p>Sep to Dec 2026</p><div><h3>Full Stack Software Engineer, <span class="at">Children’s National Hospital</span></h3><ul class="d"><li>Developed Tackle Vision, an ML-powered full-stack app that records and scores youth football tackle technique from phone video to help coaches flag injury risk, using SAM 2.1 and RTMPose</li><li>Reduced analyzed-clip load time from <strong>2.5+ minutes to near-instant</strong> with persistent SQLite caching of analysis results</li><li>Drove frontend integration across a <strong>5-engineer team</strong>, fixing state-persistence bugs that blocked production readiness and redesigning screens after an accessibility audit</li><li>Wrote <strong>30+ automated tests</strong> covering SQLite integrity, job cancellation and backend failures, and validated the upload-to-results flow on the live ML pipeline</li></ul><ul class="tags"><li>React Native</li><li>Expo</li><li>Python</li><li>SQLite</li><li>Figma</li></ul></div></article>
+<article class="job"><p>May to Aug 2026</p><div><h3>GenAI Developer Intern, <span class="at">CACI</span></h3><ul class="d"><li>Engineered and deployed a multi-agent workflow automation system on AWS Bedrock AgentCore, with <strong>4 agents</strong> for order management, availability, payment tracking and task routing</li><li>Architected an orchestration layer that routes requests across specialized agents and coordinates multi-step workflows through one conversational interface</li><li>Implemented Python backend services with Boto3 and DynamoDB, including the data models for agent state, querying and structured tool execution</li><li>Cut AgentCore onboarding from <strong>4 days to 40 minutes</strong> with a standardized create-dev-deploy playbook</li></ul><ul class="tags"><li>AWS Bedrock AgentCore</li><li>Strands</li><li>Python</li><li>Boto3</li><li>DynamoDB</li></ul></div></article>
+</div></section>
+
+<style>
+#projects{background:var(--card)}
+.pj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,5vw,64px);align-items:center}
+.pj+.pj{margin-top:clamp(64px,8vw,104px)}.pj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.pj:nth-of-type(even) .shot{order:2}
+.shot{display:block;width:100%;padding:0;border:1px solid #3b3f4a;border-radius:12px;overflow:hidden;background:#0c0d10;transition:transform .25s,border-color .25s}
+.shot:hover{transform:translateY(-5px);border-color:var(--rose)}
+.shot i{display:flex;gap:7px;padding:11px 14px;background:#262932}.shot i::before,.shot i::after{content:"";width:10px;height:10px;border-radius:50%;background:#555a68;box-shadow:17px 0 #555a68}.shot i::after{margin-left:17px;box-shadow:none}
+.pj h3{font-size:28px;letter-spacing:-.01em}.pj .sub{color:var(--rose);font-weight:600;margin:4px 0 14px}.pj .txt>p:not(.sub){color:#d3d5dc}
+.pj .d{list-style:disc;padding-left:20px;display:grid;gap:8px;margin-top:14px;color:#d3d5dc}.pj .btns{margin-top:24px}.pj .d{font-size:16.5px}
+@media(max-width:860px){.pj,.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.pj:nth-of-type(even) .shot{order:0}}
+</style>
+<section id="projects"><div class="w"><h2>Projects</h2>
+<article class="pj"><button class="shot" data-open="cinebot" aria-label="Open the CineBot demo"><i></i><img src="img/cinebot.jpg" width="1680" height="1050" alt="CineBot suggesting three movies in a chat"></button>
+<div class="txt"><h3>CineBot</h3><p class="sub">AI group movie recommender</p><p>Up to 8 friends join a room, vote in private on AI-suggested movies, and get the one that’s fairest to the whole group.</p>
+<ul class="d"><li>Designed a veto-aware ranking algorithm, tested on every vote pattern for groups of 2 to 5</li><li>Built LLM guardrails: Pydantic validation, retries, model fallback and TMDB checks</li><li>Modeled a <strong>7-table</strong> SQLite database with atomic updates to prevent race conditions, plus <strong>15 pytest tests</strong></li></ul>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>WebSockets</li><li>SQLite</li><li>Groq API</li><li>JavaScript</li></ul>
+<div class="btns"><button class="btn on" data-open="cinebot">Live demo</button><a class="btn" href="https://github.com/nimitakompally/cinebot-ai-web-application"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>Code</a></div></div></article>
+<article class="pj"><button class="shot" data-open="everymind" aria-label="Open the EveryMind demo"><i></i><img src="img/everymind.jpg" width="1680" height="1050" alt="EveryMind proposing an action, with the survey evidence behind it"></button>
+<div class="txt"><h3>EveryMind</h3><p class="sub">2nd place, BuildFest hackathon, Team 25</p><p>Turns crisis-line training surveys into a report with recommended actions, where every claim links back to the survey data.</p>
+<ul class="d"><li>Built a local PII-redaction pipeline for English and Spanish, then processed <strong>1,299 surveys</strong></li><li>Added citation validation that catches unverifiable AI claims before delivery</li><li>Engineered retries, backoff and an offline fallback, so a report still arrives when Gemini fails</li><li>Designed a versioned JSON API that separates the backend from the frontend</li></ul>
+<ul class="tags"><li>Python</li><li>Gemini API</li><li>Presidio</li><li>FastAPI</li><li>Pydantic</li></ul>
+<div class="btns"><button class="btn on" data-open="everymind">Live demo</button><a class="btn" href="https://github.com/nimitakompally/everymind-buildfest"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>Code</a></div></div></article>
+</div></section>
+
+<style>.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}.sk .tags{margin-top:12px}.sk .tags li{font-size:16px;padding:6px 16px}@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="skills"><div class="w"><h2>Skills</h2><div class="sk">
+<div><h3>Languages</h3><ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>C</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></div>
+<div><h3>Frameworks and libraries</h3><ul class="tags"><li>React Native</li><li>Expo</li><li>FastAPI</li><li>Pydantic</li><li>Boto3</li><li>Presidio</li></ul></div>
+<div><h3>Cloud, databases and tools</h3><ul class="tags"><li>AWS Bedrock AgentCore</li><li>DynamoDB</li><li>SQLite</li><li>Git</li><li>GitHub</li><li>Figma</li><li>Jira</li></ul></div>
+<div><h3>APIs and protocols</h3><ul class="tags"><li>REST</li><li>WebSockets</li><li>Gemini API</li><li>Groq API</li></ul></div>
+<div><h3>Relevant coursework</h3><ul class="tags"><li>Object-Oriented Programming I and II</li><li>Computer Systems</li><li>Discrete Structures</li><li>Probability and Statistics</li></ul></div>
+<div><h3>Certifications</h3><ul class="tags"><li>AWS Certified AI Practitioner</li><li>Certiport IT Specialist</li></ul></div></div></div></section>
+
+<style>#contact{text-align:center;border-top:1px solid var(--line)}#contact h2{font-size:32px;margin-bottom:14px}#contact p{color:var(--dim);font-size:18px;max-width:34em;margin:0 auto 10px}#contact .mail{color:var(--ink);font-size:18px;font-weight:500;margin-bottom:24px;overflow-wrap:anywhere}#contact .btns{justify-content:center}footer{padding:24px;text-align:center;color:var(--dim);font-size:15px;border-top:1px solid var(--line)}</style>
+<section id="contact"><div class="w"><h2>Get in touch</h2><p class="mail"><a href="mailto:nimitakompally@gmail.com">nimitakompally@gmail.com</a></p>
+<div class="btns"><button class="btn on" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/nimita-kompally"><svg class="i" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a><a class="btn" href="https://github.com/nimitakompally"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>GitHub</a></div></div></section>
+</main>
+<footer>Nimita Kompally, 2026</footer>
+
+<style>
+dialog{width:min(1240px,calc(100vw - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:1px solid #4a4e5a;border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000b}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-bottom:1px solid var(--line)}.bar b{font-size:18px;margin-right:auto;outline:0}.bar .btn{min-height:44px;padding:0 14px}
+.bar label{display:flex;align-items:center;gap:8px;font-size:15px}.bar select{font:inherit;font-size:16px;min-height:44px;padding:0 8px;background:var(--bg);color:var(--ink);border:1px solid #5a5e6b;border-radius:8px}
+.stage{flex:1;display:flex;min-height:0}.stage iframe{flex:1;border:0;background:#fff;height:100%}
+#log{width:300px;overflow-y:auto;margin:0;padding:14px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);font-size:15px;line-height:1.4}#log li{background:var(--bg);border-radius:8px;padding:8px 12px}#log .bad{background:#5b1d2b}#log code{display:block;font-size:13px;color:var(--dim)}#log .bad code{color:#ffc9d3}
+#note{padding:8px 16px;font-size:14px;color:var(--dim);border-top:1px solid var(--line);line-height:1.45}
+[hidden]{display:none!important}
+@media(max-width:760px){dialog{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.stage{flex-direction:column}#log{width:100%;height:34%;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="bar"><b id="dt" tabindex="-1" autofocus></b><button class="btn" id="steps" aria-pressed="false">Server steps</button><button class="btn" id="shut">Close</button></div><div class="stage"><iframe id="view" title="Demo"></iframe><ul id="log" hidden aria-label="Server steps"></ul></div><p id="note"></p></dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id), dlg = $("dlg"), view = $("view"), log = $("log");
+const apps = {
+  cinebot: ["CineBot demo", "cinebot/index.html", "Runs entirely in your browser. The screens and ranking are the app’s own code; the AI model and movie database are simulated with about 30 movies."],
+  everymind: ["EveryMind demo", "everymind/index.html", "Use the sample or upload a CSV in the same format. Files stay in your browser, and Gemini’s replies are scripted."],
+  resume: ["Resume", "resume/index.html", ""],
+};
+let opener = null;
+function open(name, from) {
+  const [title, src, note] = apps[name]; opener = from;
+  $("dt").textContent = title; $("note").textContent = note; $("note").hidden = !note;
+  $("steps").hidden = name === "resume";
+  log.replaceChildren(); showLog(false); view.title = title; view.src = src; dlg.showModal();
+}
+function showLog(on) { log.hidden = !on; $("steps").setAttribute("aria-pressed", on); $("steps").textContent = on ? "Hide steps" : "Server steps"; }
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) { e.preventDefault(); open(b.dataset.open, b); } });
+$("steps").onclick = () => showLog(log.hidden);
+$("shut").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { view.src = "about:blank"; opener?.focus({ preventScroll: true }); });
+addEventListener("message", (e) => {
+  if (e.source !== view.contentWindow || !e.data || !apps[e.data.from]) return;
+  const li = document.createElement("li"), c = document.createElement("code");
+  li.textContent = String(e.data.text).slice(0, 200); c.textContent = String(e.data.file || "").slice(0, 40);
+  if (e.data.kind === "bad") li.className = "bad"; li.append(c); log.append(li); log.scrollTop = log.scrollHeight;
+});
+
+const links = [...document.querySelectorAll("header nav a")];
+const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.hash === "#" + (e.target.id === "top" ? "about" : e.target.id) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section").forEach((s) => spy.observe(s));
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText("nimitakompally@gmail.com"); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the email above"; } };
+}
+</script>
+</body>
+</html>

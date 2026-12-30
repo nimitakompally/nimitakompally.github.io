@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineBot</title>
+  <meta name="description" content="Movie picks for you, or one movie your whole group can agree on.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect y=%276%27 width=%2732%27 height=%2720%27 rx=%274%27 fill=%27%23e8b64c%27/%3E%3Ccircle cy=%2716%27 r=%274%27 fill=%27%2314141c%27/%3E%3Ccircle cx=%2732%27 cy=%2716%27 r=%274%27 fill=%27%2314141c%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+<style>footer{display:none}@font-face{font-family:"Bebas Neue";src:url(../fonts/bebas.woff2);font-display:swap}@font-face{font-family:Inter;src:url(../fonts/inter.woff2);font-weight:100 900;font-display:swap}.vote-buttons{bottom:-24px}.people+.primary{margin-top:4px}</style>
+</head>
+<body>
+  <header class="marquee">
+    <h1>CineBot</h1>
+    <nav class="tabs" aria-label="Main">
+      <button id="tab-chat" type="button" aria-pressed="true">Just me</button>
+      <button id="tab-room" type="button" aria-pressed="false">Movie Night</button>
+    </nav>
+    <button id="new-chat" class="quiet" type="button">New chat</button>
+  </header>
+
+  <!-- One-on-one chat. chat.js fills in the messages. -->
+  <section id="chat-view" class="view">
+    <main id="chat-window" class="chat-window" aria-live="polite">
+      <div class="message bot">
+        <p>What are you in the mood for? Give me a genre, a feeling, or a movie you wish you could see again for the first time.</p>
+      </div>
+      <div id="suggestions" class="suggestions">
+        <button type="button">A cozy sci-fi movie</button>
+        <button type="button">Something like Knives Out</button>
+        <button type="button">A comedy under 100 minutes</button>
+      </div>
+    </main>
+    <form id="chat-form" class="chat-form">
+      <label class="sr-only" for="user-input">Message CineBot</label>
+      <input id="user-input" type="text" placeholder="Describe a mood, genre or vibe" autocomplete="off" maxlength="1000" required>
+      <button class="primary" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Movie Night. room.js draws the current step inside. -->
+  <section id="room-view" class="view" hidden>
+    <main id="room" class="room"></main>
+  </section>
+
+
+  <footer>Portfolio demo. CineBot’s real interface and ranking, with the server and AI model simulated in the browser. Movie posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+
+  <script src="demo-server.js"></script>
+  <script src="cards.js"></script>
+  <script src="chat.js"></script>
+  <script src="room.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* ── Design tokens: change the theme here ─────────────────────────── */
+:root {
+  --bg: #14141c;
+  --panel: #1e1e2a;
+  --line: #34344a;
+  --gold: #e8b64c;
+  --rose: #c9557a;
+  --text: #f2ede4;
+  --text-dim: #aeabb6;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.45;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.primary {
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: #1a1206;
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) { filter: brightness(1.08); }
+.quiet {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+.quiet:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* ── Header: a thin theater marquee with a row of bulbs ───────────── */
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(circle, var(--gold) 38%, transparent 42%) 11px 0 / 22px 6px repeat-x;
+}
+.marquee h1 {
+  margin: 0;
+  font: 400 2.1rem/1 'Bebas Neue', sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.marquee #new-chat { margin-left: auto; }
+
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+footer { padding: 6px 16px 8px; text-align: center; font-size: 0.72rem; color: var(--text-dim); }
+
+/* ── Chat ─────────────────────────────────────────────────────────── */
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 24px max(16px, calc(50% - 470px));
+}
+.message { max-width: min(80%, 560px); padding: 12px 16px; border-radius: var(--radius); }
+.message p { margin: 0; overflow-wrap: anywhere; }
+.message.bot { align-self: flex-start; background: var(--panel); }
+.message.user { align-self: flex-end; background: var(--gold); color: #1a1206; font-weight: 500; }
+.message.loading p { color: var(--text-dim); animation: pulse 1.4s infinite alternate; }
+.message.error, .form-error { color: #ffb3c4; }
+@keyframes pulse { to { opacity: 0.45; } }
+
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggestions button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+}
+.suggestions button:hover { border-color: var(--gold); }
+
+.chat-form { display: flex; gap: 10px; width: 100%; max-width: 972px; margin: 0 auto; padding: 12px 16px 6px; }
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 1rem;
+}
+::placeholder { color: var(--text-dim); opacity: 1; }
+
+/* ── Movie cards: ticket stubs, poster on top, torn edge below ────── */
+.movie-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 75% 20%, hsl(var(--hue) 70% 62% / 0.75), transparent 45%),
+    linear-gradient(165deg, hsl(var(--hue) 45% 34%), hsl(calc(var(--hue) + 50) 50% 13%));
+}
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster-title { font: 400 2.4rem/0.95 'Bebas Neue', sans-serif; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+
+.card-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  border-top: 2px dashed var(--bg);
+}
+/* The two punched holes where a ticket tears */
+.card-body::before, .card-body::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.card-body::before { left: -10px; }
+.card-body::after { right: -10px; }
+.card-body h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.card-body p { margin: 0; }
+.year { color: var(--text-dim); font-weight: 400; }
+.facts { font-size: 0.85rem; color: var(--text-dim); }
+.watch-title { font-size: 0.85rem; font-weight: 600; color: var(--gold); }
+.watch ul { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.watch li { display: flex; align-items: center; gap: 7px; font-size: 0.87rem; }
+.watch img { width: 26px; height: 26px; border-radius: 6px; }
+.reason { font-size: 0.93rem; }
+.trailer { color: var(--text); font-size: 0.88rem; text-underline-offset: 3px; }
+.rate { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.rate button {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.85rem;
+}
+.rate button:hover { border-color: var(--text-dim); }
+.rate button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a1206; font-weight: 600; }
+
+/* ── Tabs ─────────────────────────────────────────────────────────── */
+.tabs { display: flex; gap: 4px; }
+.tabs button { padding: 8px 12px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--text-dim); font-weight: 500; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--gold); }
+
+/* ── Movie Night ──────────────────────────────────────────────────── */
+.room { flex: 1; overflow: hidden auto; width: 100%; padding: 36px max(16px, calc(50% - 230px)) 24px; }
+.room h2 { margin: 0 0 8px; font: 400 2.6rem/1 'Bebas Neue', sans-serif; letter-spacing: 0.02em; text-wrap: balance; }
+.room .lead { margin: 0 0 24px; color: var(--text-dim); }
+.room form { display: flex; flex-direction: column; gap: 16px; }
+.room label { display: block; font-weight: 500; }
+.room label input, .room label textarea { margin-top: 6px; font-weight: 400; }
+.room textarea { resize: vertical; min-height: 96px; }
+.room .primary { width: 100%; }
+.outline { width: 100%; padding: 12px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: none; font-weight: 600; }
+.outline:hover:not(:disabled) { border-color: var(--gold); }
+.room .outline + .hint { margin-top: -8px; text-align: center; }
+.room .people + .hint { margin: -12px 0 20px; }
+.room .quiet { display: block; margin: 16px auto 0; }
+.hint { margin: 6px 0 0; font-size: 0.86rem; color: var(--text-dim); }
+
+.room-code { margin: 0 0 14px; font: 400 4.6rem/1 'Bebas Neue', sans-serif; letter-spacing: 0.14em; color: var(--gold); }
+.invite { display: flex; gap: 8px; }
+.invite button { flex: none; border-radius: var(--radius); }
+.room .invite .quiet { margin: 0; }
+.people { list-style: none; margin: 24px 0; padding: 0; }
+.people li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.people .hint { margin: 2px 0 0; }
+.people li > span { flex: none; color: var(--text-dim); font-size: 0.9rem; }
+
+.swipe-card { position: relative; max-width: 330px; margin: 0 auto; touch-action: pan-y; user-select: none; cursor: grab; transition: transform 0.25s ease-out, opacity 0.25s; }
+.swipe-card.dragging { transition: none; cursor: grabbing; }
+.swipe-card .poster { aspect-ratio: 1 / 1.15; }
+.swipe-card .poster img { object-position: 50% 20%; }
+.swipe-help { max-width: 330px; margin: 0 auto 14px; text-align: center; font-size: 0.93rem; }
+.stamp { position: absolute; top: 20px; padding: 4px 14px; border: 3px solid; border-radius: 8px; background: rgb(20 20 28 / 0.8); font: 400 2rem/1.1 'Bebas Neue', sans-serif; letter-spacing: 0.04em; opacity: 0; pointer-events: none; }
+.stamp.love { left: 18px; color: var(--gold); transform: rotate(-10deg); }
+.stamp.no { right: 18px; color: #ff9db4; transform: rotate(10deg); }
+/* Sticky: stays in view on small screens while a long card scrolls. */
+.vote-buttons { position: sticky; bottom: -24px; z-index: 1; padding: 12px 0; background: var(--bg); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 330px; margin: 4px auto 0; }
+.vote-buttons button { padding: 13px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: none; font-weight: 600; }
+.vote-buttons .no { border-color: var(--rose); }
+.vote-buttons .love { background: var(--gold); border-color: var(--gold); color: #1a1206; }
+.progress { text-align: center; color: var(--text-dim); font-size: 0.9rem; }
+
+.winner { max-width: 330px; margin: 0 auto 28px; }
+.winner .poster { aspect-ratio: 1 / 1.15; }
+.winner .poster img { object-position: 50% 20%; }
+.room h3 { margin: 0; font-size: 1rem; }
+.room h3 + .people { margin-top: 6px; }
+.runners { list-style: none; margin: 0; padding: 0; }
+.runners li { padding: 12px 0; border-top: 1px solid var(--line); }
+.runners .row { display: flex; justify-content: space-between; gap: 12px; }
+.bar { height: 4px; margin: 8px 0 6px; border-radius: 2px; background: var(--line); }
+.bar i { display: block; height: 100%; border-radius: 2px; background: var(--gold); }
+
+/* ── Phones: cards lie on their side ──────────────────────────────── */
+@media (max-width: 680px) {
+  .marquee { gap: 10px; padding: 16px 14px 10px; }
+  .marquee h1 { font-size: 1.7rem; }
+  .tabs button { padding: 8px 6px; font-size: 0.92rem; }
+  .room { padding-top: 24px; }
+  .message { max-width: 90%; }
+  .movie-row { grid-template-columns: 1fr; }
+  .movie-row .movie-card { flex-direction: row; }
+  .movie-row .poster { flex: 0 0 34%; aspect-ratio: auto; min-height: 190px; padding: 12px; }
+  .movie-row .poster-title { font-size: 1.5rem; }
+  .movie-row .card-body { padding: 14px 16px; border-top: none; border-left: 2px dashed var(--bg); }
+  .movie-row .card-body::before { left: -11px; top: -10px; }
+  .movie-row .card-body::after { left: -11px; right: auto; top: auto; bottom: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
