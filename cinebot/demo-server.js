@@ -1,12 +1,91 @@
 // Stands in for CineBot's FastAPI server so the app runs on a static page.
 // Real: the interface, room states, vote privacy and the ranking (ported from ranking.py).
-// Simulated: the Groq LLM (a small hand-written catalog picks movies) and TMDB lookups. Posters are linked from TMDB.
+// Simulated: the Groq LLM (a small hand-written catalog picks movies) and TMDB lookups. Movie details are saved from TMDB.
 const demoStore = (() => { const m = {}; return {
   getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; })();
 
 {
 const say = (kind, text, file) => { if (parent !== window) parent.postMessage({ from: "cinebot", kind, text, file }, "*"); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Real details saved from TMDB (streaming data by JustWatch), US, December 2026. Same order as CATALOG.
+// rating | trailer | Stream or Rent | services
+const DETAILS = `
+7.8|qOg3AoRc4nI|S|fuboTV,Lionsgate+ Amazon Channel
+6.8|qmxMAdV6s4U|S|HBO Max Amazon Channel,Cinemax Amazon Channel,Cinemax Apple TV channel
+7.4|jGGptGEAo2U|S|fuboTV,Paramount Plus Premium,Paramount+ Amazon Channel,Paramount+ Roku Premium Channel
+7.5|n3epi9hPbqQ|S|HBO Max,fuboTV,Philo,YouTube TV
+6.7|ti46sNeNkBU|S|Kanopy,Hoopla
+7.1|GQR5zsLHbYw|S|Apple TV
+7.2|KEXdWfsKZ1k|S|Kanopy,Hoopla,Pluto TV,Tubi TV
+6.3|Q00qh7Ab6Mk|S|Hulu,fuboTV,YouTube TV
+7.3|CpBLtXduh_k|S|Hulu
+7.0|ZQ-YX-5bAs0|S|HBO Max
+7.9|7OIFdWk83no|S|Netflix
+7.9|Zfy4rGzZDes|R|Plex,Google Play Movies,YouTube,Amazon Video
+7.9|TxT30uAoSHA|S|HBO Max,Starz Apple TV channel
+7.0|8RBNHdG35WY|R|Apple TV Store,Google Play Movies,YouTube,Amazon Video
+7.1|KdzWQT0wLCY|S|fuboTV,Paramount Plus Premium,Paramount Plus Essential,Paramount+ Amazon Channel
+7.5|07Um1PY_P4o|S|HBO Max
+8.1|Tbr_L9Gap_M|S|Disney Plus
+7.7|8IdMPpKMdcc|S|Disney Plus
+8.2|Rvr68u6k5sI|S|Disney Plus
+7.6|LKFuXETZUsI|S|fuboTV,Disney Plus
+8.4|tg52up16eq0|S|Netflix
+7.6|7W1m5ER3I1Y|S|Paramount Plus Premium,Paramount Plus Essential,Paramount+ Amazon Channel,Paramount+ Roku Premium Channel
+7.8|ne6p6MfLBxc|R|Spectrum On Demand,Amazon Video,Apple TV Store,Google Play Movies
+7.7|ltpgBg-duQE|S|Hulu,Philo,AMC Plus Apple TV channel,AMC+ Amazon Channel
+7.6|_ADlbEQG_VA|S|fuboTV,Philo,AMC,Sony Pictures Core Amazon Channel
+7.3|JWNBROLN8Oc|S|fuboTV,Paramount Plus Premium,Paramount Plus Essential,AMC Plus Apple TV channel
+7.0|noAtmtxgJYw|S|Amazon Prime Video,Lionsgate+ Amazon Channel,Amazon MX Player
+8.0|G1jG8HUY4zI|S|Hulu
+7.6|gsB70ZRY-hI|S|YouTube TV
+7.4|rqEnM25BsNQ|S|fuboTV,MGM+ Amazon Channel,Paramount Plus Premium,Paramount Plus Essential
+7.6|MonFNCgK4WE|S|ViX Premium Amazon Channel,VIX
+7.7|kA244xewjcI|S|Kanopy,Hoopla,Plex,The Roku Channel
+`.trim().split("\n").map((line) => line.split("|"));
+const LOGOS = {
+  "fuboTV": "7jEI6TaNr6V9jZrd19NFnxQAGUt",
+  "Lionsgate+ Amazon Channel": "hSrJzi0npZvTlE1u4b9Xg0tYoV",
+  "HBO Max Amazon Channel": "m7cewZTFp8XPc8srBKeEwdnOQCv",
+  "Cinemax Amazon Channel": "m0MUtCbanDjAOwTqLj3xonDmMlQ",
+  "Cinemax Apple TV channel": "4kMkJr0eONe6VkYwRofX2A7xoRt",
+  "Paramount Plus Premium": "g4Y6n2mUMQbkhEVvZwMKBLLRRTU",
+  "Paramount+ Amazon Channel": "lWi7AEUEPDkLKcUatGUPRGCZlv3",
+  "Paramount+ Roku Premium Channel": "bpsMryhgMJJ4OZuLoPc3jEKZvte",
+  "HBO Max": "726xnvmkuvv7jkz1byAdffROEX4",
+  "Philo": "ayl159JbbPi1VccsaNeLxkKTCgv",
+  "YouTube TV": "8IZzPSbNeBX72X5Jb3iRUVbSnK7",
+  "Kanopy": "tz5X8LglTKvLbpnCYU15b3IybRY",
+  "Hoopla": "qlHxyyvtFt5M101P1ELnVUI6IGR",
+  "Apple TV": "aeDW7YrusPzEnc2KJIptzfdxR4F",
+  "Pluto TV": "7tzScXyBQRd9wasxm7Qk3MRDZ6J",
+  "Tubi TV": "ixAeKfzAiL6N0ksQ7SlDHNZ1OuT",
+  "Hulu": "liS0wrb71JJQaA3aAx1CqdXl04v",
+  "Netflix": "gkBLKY6aHLKHmlyUlZW21l6hW4X",
+  "Plex": "c9uUCqNjgwqgv9K6NlwDpmDQSjg",
+  "Google Play Movies": "qk0A1yXeGlXiQlHuwmVBWg3Zr3x",
+  "YouTube": "azVokk6IrHkDzb0HdxP8Hv2UdRL",
+  "Amazon Video": "yWBzCH5EICpJ10dOl5iyg6uEthy",
+  "Starz Apple TV channel": "zAjOzl4gvqUsOsA6CbhihLb3HwM",
+  "Apple TV Store": "r2TvTKOnkn3zNco2GsmR1IcvUdK",
+  "Paramount Plus Essential": "uNV1s3S8ygxzuj7H2VJas8ioeXV",
+  "Disney Plus": "iLCmLLMD70OxdD9URgc9pHUpwV",
+  "Spectrum On Demand": "gpijFQEkC53P6LWgZNvSPi0jX2P",
+  "AMC Plus Apple TV channel": "8H46gJcDHVxOuomEtcuRNeW4xcM",
+  "AMC+ Amazon Channel": "eDAFdmOuhx8gjW6NUcmoZqDsv3H",
+  "AMC": "sxtPQ1R3rdToGZW2ioi0WS8HsfH",
+  "Sony Pictures Core Amazon Channel": "uLHUS2EcpRZnPt14xSb7PjIj7oN",
+  "Amazon Prime Video": "hZcSuXWwGHuXFqlxbDa4Vg4ry3S",
+  "Amazon MX Player": "uJkQsecNO1GuxGGpoDCX0TJNroq",
+  "MGM+ Amazon Channel": "8QQtE9qpTIBxTYdvKRcwHOYfklo",
+  "ViX Premium Amazon Channel": "fjP1h6WJhOK3Te2J6VkXuJEjrs7",
+  "VIX": "oaXs0EmYVOYYgNoWHjstC5ciysz",
+  "The Roku Channel": "iS5etKRskm6MU7gZ5T4MEiler0g"
+};
+const details = ([rating, trailer, how, names]) => ({ rating: +rating, trailer: `https://www.youtube.com/watch?v=${trailer}`,
+  watch: { how: how === "S" ? "Stream" : "Rent or buy", region: "US",
+    services: names.split(",").map((name) => ({ name, logo: `https://image.tmdb.org/t/p/w92/${LOGOS[name]}.png` })) } });
 
 // title, year, genre, minutes, tags, reason, TMDB poster
 const CATALOG = [
@@ -42,8 +121,8 @@ const CATALOG = [
   ["A Quiet Place", 2018, "Horror", 90, "horror scary short", "A family survives by staying silent. Bring something to hold.", "nAU74GmpUk7t5iklEp3bufwDq4n"],
   ["Mad Max: Fury Road", 2015, "Action", 120, "action fast scifi", "One long, astonishing chase across the desert.", "ulcAi4dKpAjHwYGS08vNyx9H6I9"],
   ["Past Lives", 2023, "Romantic drama", 105, "romance slow sad thoughtful recent", "Childhood sweethearts meet again, decades later.", "k3waqVXSnvCZWfJYNtdamTgTtTA"],
-].map(([title, year, genre, runtime, tags, reason, poster]) => ({ title, year, genre, runtime, tags: tags.split(" "), reason,
-  poster: `https://image.tmdb.org/t/p/w500/${poster}.jpg` }));
+].map(([title, year, genre, runtime, tags, reason, poster], i) => ({ title, year, genre, runtime, tags: tags.split(" "), reason,
+  poster: `https://image.tmdb.org/t/p/w500/${poster}.jpg`, ...details(DETAILS[i]) }));
 
 const WORDS = {
   funny: "funny|comed|laugh|silly|light|joke", scifi: "sci-?fi|science fiction|space|robot|future|alien", horror: "horror|scary|gore|slasher|creepy",
@@ -68,7 +147,7 @@ function readTaste(text) {
     const hours = /(under|over|less than|below|max|than)\D{0,14}?(\d(?:\.5)?|one|two|three)\s*h/.exec(part);
     if (minutes) t.max = +minutes[2];
     else if (hours) t.max = ({ one: 1, two: 2, three: 3 }[hours[2]] || +hours[2]) * 60;
-    if (/\b(recent|new|latest)\b/.test(part)) t.from = 2017;
+    if (/\b(recent|new|newer|newest|latest|modern)\b/.test(part)) t.from = 2017;
   });
   t.avoid.forEach((x) => t.want.delete(x));
   if (t.avoid.has("horror")) t.avoid.add("scary");

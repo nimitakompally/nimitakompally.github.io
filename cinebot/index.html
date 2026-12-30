@@ -7,7 +7,7 @@
   <meta name="description" content="Movie picks for you, or one movie your whole group can agree on.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect y=%276%27 width=%2732%27 height=%2720%27 rx=%274%27 fill=%27%23e8b64c%27/%3E%3Ccircle cy=%2716%27 r=%274%27 fill=%27%2314141c%27/%3E%3Ccircle cx=%2732%27 cy=%2716%27 r=%274%27 fill=%27%2314141c%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-<style>footer{display:none}@font-face{font-family:"Bebas Neue";src:url(../fonts/bebas.woff2);font-display:swap}@font-face{font-family:Inter;src:url(../fonts/inter.woff2);font-weight:100 900;font-display:swap}.vote-buttons{bottom:-24px}.people+.primary{margin-top:4px}</style>
+<style>@font-face{font-family:"Bebas Neue";src:url(../fonts/bebas.woff2);font-display:swap}@font-face{font-family:Inter;src:url(../fonts/inter.woff2);font-weight:100 900;font-display:swap}.vote-buttons{bottom:-24px}.people+.primary{margin-top:4px}</style>
 </head>
 <body>
   <header class="marquee">
@@ -44,8 +44,9 @@
   </section>
 
 
-  <footer>Portfolio demo. CineBot’s real interface and ranking, with the server and AI model simulated in the browser. Movie posters from <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+  <footer>Portfolio demo. CineBot’s real interface and ranking, with the server and AI model simulated in the browser. Movie details from <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a> and streaming data from JustWatch, December 2026. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 
+  <script>if (parent !== window) document.querySelector("footer").hidden = true; // the portfolio window shows these credits itself</script>
   <script src="demo-server.js"></script>
   <script src="cards.js"></script>
   <script src="chat.js"></script>
