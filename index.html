@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nimita Kompally</title>
-<meta name="claude:search" content="Software engineering portfolio website for Nimita Kompally, a computer science student at the University of Maryland. Dark, clean single-page site with a sticky menu, an introduction, experience timeline, projects with live demos and code links, skills, resume and contact.">
+<meta name="claude:search" content="Software engineering portfolio website for Nimita Kompally, a computer science student at the University of Maryland. Dark, clean single-page site with a sticky menu, an introduction, experience timeline, projects with live demos and code links, skills and contact.">
 <meta name="description" content="Nimita Kompally, CS student at the University of Maryland.">
 <style>
 @font-face{font-family:Hanken;src:url(fonts/hanken.woff2);font-weight:100 900;font-display:swap}
@@ -41,7 +41,7 @@ header nav a:hover,header nav a[aria-current]{color:var(--ink)}header nav a[aria
 header .btn{min-height:40px;padding:0 16px}
 @media(max-width:760px){header .w{flex-wrap:wrap;padding-top:10px}header nav{order:3;width:100%;gap:22px}html{scroll-padding-top:120px}}
 </style>
-<header><div class="w"><b><a href="#top">Nimita Kompally</a></b><nav aria-label="Main"><a href="#about">About me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn" href="resume/index.html" data-open="resume">Resume</a></div></header>
+<header><div class="w"><b><a href="#top">Nimita Kompally</a></b><nav aria-label="Main"><a href="#about">About me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
 
 <style>
 #top{padding-block:clamp(40px,5vw,68px)}
@@ -129,13 +129,12 @@ const $ = (id) => document.getElementById(id), dlg = $("dlg"), view = $("view"),
 const apps = {
   cinebot: ["CineBot demo", "cinebot/index.html", "The app’s own screens and ranking, with a simulated AI and about 30 movies. Data from TMDB and JustWatch, December 2026. Not endorsed or certified by TMDB."],
   everymind: ["EveryMind demo", "everymind/index.html", "Use the sample or upload a CSV in the same format. Files stay in your browser, and Gemini’s replies are scripted."],
-  resume: ["Resume", "resume/index.html", ""],
 };
 let opener = null;
 function open(name, from) {
   const [title, src, note] = apps[name]; opener = from;
   $("dt").textContent = title; $("note").textContent = note; $("note").hidden = !note;
-  $("steps").hidden = name === "resume";
+  $("steps").hidden = false;
   log.replaceChildren(); showLog(false); view.title = title; view.src = src; dlg.showModal();
 }
 function showLog(on) { log.hidden = !on; $("steps").setAttribute("aria-pressed", on); $("steps").textContent = on ? "Hide steps" : "Server steps"; }
